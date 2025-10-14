@@ -1,0 +1,94 @@
+ Inheritance & Polymorphism – الوراثة وتعدد الأشكال
+
+ // ===== 4) كتاب (Book) =====
+class Book : LibraryItem
+{
+    public string Author { get; set; }
+
+    public Book(string title, string author, int quantity) : base(title, quantity)
+    {
+        Author = author;
+    }
+
+    public override void DisplayInfo()
+    {
+        Console.WriteLine($"=== Book ===");
+        Console.WriteLine($"Title : {Title}");
+        Console.WriteLine($"Author: {Author}");
+        Console.WriteLine($"Qty   : {Quantity}");
+        Console.WriteLine("----------------------");
+    }
+
+    public override void Borrow(int amount)
+    {
+        if (Quantity >= amount)
+            Quantity -= amount;
+        else
+            Console.WriteLine($"Not enough copies of {Title}.");
+    }
+}
+
+// ===== 5) مجلة (Magazine) =====
+class Magazine : LibraryItem
+{
+    public Magazine(string title, int quantity) : base(title, quantity) { }
+
+    public override void DisplayInfo()
+    {
+        Console.WriteLine($"=== Magazine ===");
+        Console.WriteLine($"Title : {Title}");
+        Console.WriteLine($"Qty   : {Quantity}");
+        Console.WriteLine("----------------------");
+    }
+
+    public override void Borrow(int amount)
+    {
+        if (Quantity >= amount)
+            Quantity -= amount;
+        else
+            Console.WriteLine($"Not enough copies of {Title}.");
+    }
+}
+
+// ===== 6) صحيفة (Newspaper) =====
+class Newspaper : LibraryItem
+{
+    public DateTime Date { get; set; }
+
+    public Newspaper(string title, DateTime date, int quantity = 1) : base(title, quantity)
+    {
+        Date = date;
+    }
+
+    public override void DisplayInfo()
+    {
+        Console.WriteLine($"=== Newspaper ===");
+        Console.WriteLine($"Title : {Title}");
+        Console.WriteLine($"Date  : {Date.ToShortDateString()}");
+        Console.WriteLine($"Qty   : {Quantity}");
+        Console.WriteLine("----------------------");
+    }
+
+    public override void Borrow(int amount)
+    {
+        if (Quantity >= amount)
+            Quantity -= amount;
+        else
+            Console.WriteLine($"Not enough copies of {Title}.");
+    }
+}
+
+// ===== فئة تحتوي على قائمة الكائنات =====
+class LibraryManager
+{
+    private List<LibraryItem> libraryItems = new List<LibraryItem>();
+
+    public void AddItem(LibraryItem item) => libraryItems.Add(item);
+    public void DisplayAll()
+    {
+        Console.WriteLine("\n=== Library Items ===");
+        foreach (var item in libraryItems)
+            item.DisplayInfo();
+        Console.WriteLine($"Total Items Created: {LibraryItem.TotalItems}");
+    }
+}
