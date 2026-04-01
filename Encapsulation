@@ -1,0 +1,31 @@
+عمر المنجد – التغليف (Encapsulation)
+
+ الشرح:
+
+التغليف يعني حماية بيانات الكائن من الوصول المباشر،
+بحيث نستخدم private fields مع public properties للتحكم في إدخال القيم.
+في هذا الكود تم تغليف المتغيرات title و quantity داخل الفئة LibraryItem
+وتم التحقق من القيم قبل تخزينها.
+
+
+
+الكود المطبق لمبدأ التغليف:
+
+/* عمر - التغليف (Encapsulation) */
+// تم استخدام الحقول الخاصة (private) لحماية البيانات من التعديل المباشر.
+// يتم الوصول إليها فقط عبر الخصائص العامة (Properties) التي تتحقق من القيم.
+
+private string title;
+private int quantity;
+
+public string Title
+{
+    get => title;
+    set => title = Validator.IsValidTitle(value) ? value : "Unknown";
+}
+
+public int Quantity
+{
+    get => quantity;
+    set => quantity = value >= 0 ? value : 0;
+}
